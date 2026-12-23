@@ -1,0 +1,9 @@
+queue_rules:
+  - name: default
+    merge_method: merge-batch
+    batch_size: 5
+    batch_max_wait_time: 10 s
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = ci
